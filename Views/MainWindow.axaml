@@ -1,0 +1,69 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:SptLauncher.ViewModels"
+        x:Class="SptLauncher.Views.MainWindow"
+        Title="By Krio Weruk realise 061226" Width="550" Height="350"
+        WindowStartupLocation="CenterScreen"
+        x:DataType="vm:MainWindowViewModel">
+    
+    <!-- Блок с фоновой картинкой -->
+    <Window.Background>
+        <ImageBrush Source="avares://SptLauncher/Assets/background.jpg" Stretch="UniformToFill" Opacity="0.3"/>
+    </Window.Background>
+
+    <Window.Styles>
+        <Style Selector="Button">
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="8,8"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="Button:pointerover /template/ ContentPresenter">
+            <Setter Property="Opacity" Value="0.8"/>
+        </Style>
+        <Style Selector="TextBox">
+            <Setter Property="Background" Value="#CC313244"/>
+            <Setter Property="Foreground" Value="#CDD6F4"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+        <Style Selector="TextBlock">
+            <Setter Property="Foreground" Value="#CDD6F4"/>
+        </Style>
+    </Window.Styles>
+
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <TextBlock Grid.Row="0" Text="SPT Launcher" FontSize="24" FontWeight="Black" Foreground="#89B4FA" Margin="0,0,0,20" HorizontalAlignment="Center"/>
+
+        <!-- Путь -->
+        <TextBlock Grid.Row="1" Text="Папка с SPT:" FontWeight="Bold" Foreground="#A6ADC8"/>
+        <TextBox Grid.Row="2" Text="{Binding SptPath}" IsReadOnly="True" Margin="0,5,0,15"/>
+        
+        <!-- Кнопки запуска -->
+        <Grid Grid.Row="3" ColumnDefinitions="1.1*, 1.2*, 1.2*" Margin="0,0,0,15">
+            <Button Grid.Column="0" Content="Выбрать папку" Command="{Binding BrowseCommand}" Background="#CC45475A" Margin="0,0,5,0"/>
+            <Button Grid.Column="1" Content="Запустить Server" Command="{Binding StartServerCommand}" Background="#CCA6E3A1" Foreground="#11111B" Margin="5,0,5,0"/>
+            <Button Grid.Column="2" Content="Запустить Launcher" Command="{Binding StartLauncherCommand}" Background="#CC89B4FA" Foreground="#11111B" Margin="5,0,0,0"/>
+        </Grid>
+        
+        <!-- Кнопка стоп -->
+        <Button Grid.Row="4" Content="Остановить Server" Command="{Binding StopServerCommand}" Background="#CCF38BA8" Foreground="#11111B" VerticalAlignment="Top" HorizontalAlignment="Stretch"/>
+        
+        <!-- Статус -->
+        <TextBlock Grid.Row="4" Text="{Binding Status}" VerticalAlignment="Bottom" HorizontalAlignment="Center" Foreground="#6C7086" FontStyle="Italic"/>
+    </Grid>
+</Window>
